@@ -10,7 +10,7 @@ SECTIONS := $(wildcard chapter_*/section_*/section.tex) $(wildcard work_*/sectio
 
 TIKZPICS := $(shell find -type f -wholename "*/tikzpics/*.tex")
 
-ABSTRACT := abstract_template.tex abstract.tex
+# ABSTRACT := abstract_template.tex abstract.tex
 
 build: main.pdf view
 
@@ -19,7 +19,7 @@ force:
 	pdflatex -shell-escape -halt-on-error main.tex
 	$(VIEWER) main.pdf
 
-main.pdf: main.tex preamble.tex colorscheme.sty $(ABSTRACT) $(CHAPTERS) $(SECTIONS) $(WORKS) $(TIKZPICS)
+main.pdf: main.tex preamble.tex colorscheme.sty $(CHAPTERS) $(SECTIONS) $(WORKS) $(TIKZPICS)
 	lunatikz build main.tex
 	pdflatex -shell-escape -halt-on-error main.tex
 
